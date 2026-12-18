@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06142d">
+<title>ROMIO 77 | The Champion's Birthday</title>
+<style>
+:root{--gold:#ffe3a0;--blue:#4da5ff;--navy:#06142d;--white:#f5f8ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#030a18;color:var(--white);font-family:Arial,sans-serif;overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#8ecbff 1px,transparent 1px);background-size:57px 57px,91px 91px;background-position:0 0,25px 18px;opacity:.45}
+.page{display:none;position:relative;z-index:1;min-height:100vh;padding:22px 16px 36px;animation:fade .8s ease}.page.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.kicker{font-size:10px;letter-spacing:4px;color:var(--gold);text-align:center;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;text-align:center;margin:12px 0;color:var(--gold);text-shadow:0 0 25px #5aaaff80}
+h1{font-size:clamp(42px,10vw,82px);line-height:.98}h2{font-size:clamp(29px,7vw,48px)}
+p{max-width:600px;text-align:center;line-height:1.7;color:#d7e9ff;font-size:15px}
+.frame{width:min(100%,720px);padding:clamp(20px,5vw,38px);border:1px solid #ffe3a080;border-radius:28px;background:linear-gradient(145deg,#102e55eF,#07162ff2);box-shadow:0 25px 80px #000b,inset 0 0 35px #4da5ff18;text-align:center;position:relative;overflow:hidden}
+.frame:before{content:"";position:absolute;inset:8px;border:1px solid #ffffff19;border-radius:21px;pointer-events:none}
+.frame>*{position:relative}
+.btn{border:1px solid #fff0c4;background:linear-gradient(135deg,#fff0c2,#d5a444);color:#102b4d;padding:14px 22px;border-radius:30px;font-weight:800;letter-spacing:.7px;cursor:pointer;margin:7px;box-shadow:0 8px 25px #0007;transition:.2s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}.btn.blue{background:linear-gradient(135deg,#4da5ff,#14539b);color:white;border-color:#b5dcff}
+.actions{text-align:center;margin-top:20px}
+.pill{display:inline-block;border:1px solid #ffe3a0;border-radius:12px;padding:10px 22px;color:var(--gold);font-size:30px;font-weight:900;letter-spacing:6px}
+.stadium{height:300px;width:min(100%,590px);margin:24px auto 12px;position:relative;overflow:hidden;border-radius:24px;border:1px solid #86c7ff66;background:linear-gradient(#06132e 0 44%,#173d66 45% 58%,#28734a 59%);box-shadow:inset 0 0 60px #000b,0 18px 45px #0008}
+.stands{position:absolute;top:36%;left:-5%;width:110%;height:37%;background:repeating-linear-gradient(90deg,#1e3d68 0 13px,#315c8b 14px 17px);clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);border-top:2px solid #a9d8ff}
+.crowd{position:absolute;top:41%;left:0;right:0;color:#d7ecff;letter-spacing:4px;font-size:13px;opacity:.8}
+.light{position:absolute;top:0;width:8px;height:95px;background:#e8f6ff;box-shadow:0 0 18px 7px #9bd6ff,0 60px 90px 35px #6bbaff55;animation:glow 2.2s infinite alternate}
+.light.l{left:13%}.light.r{right:13%;animation-delay:1s}@keyframes glow{to{opacity:.55;filter:brightness(1.8)}}
+.pitch{position:absolute;bottom:-3px;left:31%;width:38%;height:48%;background:linear-gradient(90deg,#a8c987,#e0d6a0,#9dbd78);clip-path:polygon(24% 0,76% 0,100% 100%,0 100%)}
+.pitch:after{content:"";position:absolute;top:20%;bottom:15%;left:49%;border-left:2px dashed #fff9}
+.wickets{position:absolute;bottom:36px;left:49%;font-size:30px;color:white;text-shadow:0 0 9px white}
+.scoreboard{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#06152de8;border:1px solid #ffe3a0;border-radius:9px;padding:8px 13px;white-space:nowrap;color:#ffe3a0;font-weight:900;font-size:12px;letter-spacing:1px}
+.sweep{position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#c5eaff22 50%,transparent 65%);transform:translateX(-100%);animation:sweep 5s infinite}@keyframes sweep{to{transform:translateX(100%)}}
+.player{width:155px;height:190px;margin:20px auto 0;position:relative;animation:walk 2.5s ease-in-out infinite alternate}
+.player .head{position:absolute;top:0;left:58px;width:40px;height:43px;border-radius:50%;background:#b97b54;border:3px solid #f0c79d}
+.player .body{position:absolute;top:40px;left:35px;width:88px;height:95px;background:linear-gradient(90deg,#0b3d80,#287bc9,#0b3d80);clip-path:polygon(20% 0,80% 0,100% 25%,85% 100%,15% 100%,0 25%);border:1px solid #ffe3a0}
+.player .body:after{content:"77";position:absolute;top:28px;left:17px;font-size:44px;font-weight:900;color:white}
+.player .legs{position:absolute;top:128px;left:48px;width:62px;height:58px;border-left:14px solid #e9f0ff;border-right:14px solid #e9f0ff;transform:skew(-8deg)}
+.player .bat{position:absolute;right:0;top:78px;width:13px;height:105px;background:linear-gradient(90deg,#9b5d28,#f0c78d,#9b5d28);transform:rotate(-24deg);border-radius:4px}
+@keyframes walk{to{transform:translateY(-7px)}}
+.gift{font-size:92px;display:inline-block;cursor:pointer;filter:drop-shadow(0 12px 16px #0008);animation:bob 2s infinite}@keyframes bob{50%{transform:translateY(-12px) rotate(3deg)}}
+.jersey{width:220px;height:240px;margin:22px auto;background:linear-gradient(110deg,#0a3471,#287fd1,#0a3471);clip-path:polygon(22% 0,39% 0,50% 12%,61% 0,78% 0,100% 24%,84% 43%,75% 34%,75% 100%,25% 100%,25% 34%,16% 43%,0 24%);display:flex;align-items:center;justify-content:center;flex-direction:column;filter:drop-shadow(0 15px 14px #0008);text-shadow:0 3px 8px #001}
+.jersey b{font-size:77px}.jersey span{font-weight:900;letter-spacing:4px}
+.letter{background:#fff8e8;color:#17375e;border-radius:16px;padding:22px;text-align:left;line-height:1.9;font-family:Georgia,serif;max-width:570px;margin:auto}
+.upload{border:1px dashed #b8dcff;border-radius:16px;padding:16px;margin:18px auto;max-width:320px;font-size:13px;color:#d8eaff}
+#preview{display:none;max-width:100%;max-height:260px;border-radius:13px;margin:12px auto}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+.bit{position:absolute;top:-30px;animation:fall 3.4s linear forwards;font-size:21px}@keyframes fall{to{transform:translateY(110vh) rotate(650deg);opacity:0}}
+.note{font-size:10px;letter-spacing:2px;color:#9ecfff;margin-top:22px;text-align:center}
+@media(max-width:450px){.stadium{height:245px}.frame{padding:23px 14px}.btn{padding:12px 16px;font-size:12px}}
+
+.cake-scene{height:255px;max-width:360px;margin:20px auto 8px;position:relative;perspective:700px}
+.cake-plate{position:absolute;bottom:19px;left:9%;width:82%;height:23px;border-radius:50%;background:linear-gradient(#e9f4ff,#8ca9c8 55%,#e7f2ff);box-shadow:0 9px 15px #0008}
+.cake-body{position:absolute;bottom:39px;left:18%;width:64%;height:112px;border-radius:16px 16px 23px 23px;background:linear-gradient(90deg,#b95b83,#f3a9c5 45%,#c66c92);box-shadow:inset 0 -12px #9f456e,0 12px 20px #0005;transition:transform .55s,clip-path .55s}
+.cake-top{position:absolute;z-index:2;bottom:137px;left:18%;width:64%;height:38px;border-radius:50%;background:linear-gradient(#fff9fd,#f5cddd 75%,#df8eaf);border-bottom:5px solid #e99fbd}
+.icing{position:absolute;top:0;left:0;width:100%;height:24px;border-radius:14px 14px 50% 50%;background:#fff4f8}
+.cake-writing{position:absolute;top:52px;width:100%;text-align:center;color:#173b6a;font-weight:900;font-size:21px;letter-spacing:2px;text-shadow:0 1px #fff}
+.cake-candle{position:absolute;z-index:4;bottom:172px;left:calc(50% - 7px);width:14px;height:47px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 7px,#4b91d0 7px 14px);box-shadow:0 2px 5px #0005}
+.wick{position:absolute;top:-5px;left:6px;width:2px;height:7px;background:#333}
+.real-flame{position:absolute;top:-29px;left:0;width:14px;height:24px;border-radius:60% 40% 60% 40%;transform:rotate(45deg);background:radial-gradient(ellipse at 50% 65%,#fffbd0 0 15%,#ffdb51 35%,#ff842c 70%,#f34b24);filter:drop-shadow(0 0 9px #ffb72e);animation:flameDance .16s infinite alternate;transform-origin:bottom}
+.real-flame.out{display:none}
+@keyframes flameDance{to{transform:rotate(38deg) scale(.86)}}
+.cake-slice{position:absolute;z-index:3;bottom:39px;left:50%;width:64px;height:75px;opacity:0;pointer-events:none;background:linear-gradient(90deg,#fff0f6 0 18%,#e88db1 18% 100%);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);border-radius:5px;transform:translateX(-50%);transition:all .7s ease}
+.cake-scene.sliced .cake-slice{opacity:1;left:77%;bottom:23px;transform:translateX(0) rotate(17deg)}
+.cake-scene.sliced .cake-body{clip-path:polygon(0 0,100% 0,100% 100%,70% 100%,50% 55%,30% 100%,0 100%)}
+.cake-scene.blown .real-flame{display:none}
+
+</style>
+</head>
+<body><div id="stars"></div><div id="confetti"></div>
+<section class="page active" id="p0"><div class="frame">
+<div class="kicker">A cinematic birthday experience · from Suha</div>
+<h1>HAPPY<br>BIRTHDAY,<br>DADA!</h1><div class="pill">ROMIO 77</div>
+<p style="color:#ffe3a0;font-weight:900;letter-spacing:2px">FUTURE CRICKET STAR ✦</p>
+<div class="stadium"><div class="light l"></div><div class="light r"></div><div class="scoreboard">TONIGHT'S STAR: ROMIO 77</div><div class="stands"></div><div class="crowd">✦ ✦ ✦ THE CROWD IS WAITING ✦ ✦ ✦</div><div class="pitch"></div><div class="wickets">▥</div><div class="sweep"></div></div>
+<p>The lights are on. The crowd is ready. This night belongs to you.</p>
+<div class="gift" onclick="openGift()">🎁</div><p>Tap the gift to enter your birthday stadium!</p>
+<div class="actions"><button class="btn" onclick="openGift()">OPEN THE BIG SURPRISE ✨</button></div>
+</div><div class="note">PLEASE TAKE YOUR SEAT, CHAMPION</div></section>
+
+<section class="page" id="p1"><div class="frame"><div class="kicker">Match day special · Birthday edition</div><h2>THE BIG REVEAL</h2><div class="player"><div class="head"></div><div class="body"></div><div class="legs"></div><div class="bat"></div></div><p>Introducing our birthday champion…</p><h1 style="font-size:clamp(44px,10vw,72px)">ROMIO 77</h1><p>One dream. One jersey. A thousand possibilities. Keep working towards the cricket field you dream of!</p></div><div class="actions"><button class="btn" onclick="go(2)">UNLOCK YOUR JERSEY →</button></div></section>
+
+<section class="page" id="p2"><div class="frame"><div class="kicker">Your very own player edition</div><h2>THE DREAM JERSEY</h2><div class="jersey"><b>77</b><span>ROMIO</span></div><p>INDIA BLUE · NUMBER 77</p><p>May this jersey remind you to believe in your dream, stay curious, practise with patience and enjoy every step of the journey. 🏏</p></div><div class="actions"><button class="btn" onclick="go(3)">HEAD TO THE CELEBRATION →</button></div></section>
+
+<section class="page" id="p3"><div class="frame"><div class="kicker">A birthday treat for the star</div><h2>MAKE A WISH! 🎂</h2>
+<div class="cake-scene">
+  <div class="cake-candle" id="cakeCandle"><div class="wick"></div><div class="real-flame" id="realFlame"></div></div>
+  <div class="cake-top"></div><div class="cake-body" id="cakeBody"><div class="icing"></div><div class="cake-writing">ROMIO 77</div></div>
+  <div class="cake-plate"></div><div class="cake-slice" id="cakeSlice"></div>
+</div>
+<p>Tap the candle to blow it out, then cut your birthday cake!</p>
+<div class="actions"><button class="btn blue" onclick="wish()">BLOW OUT THE CANDLE 🕯️</button><button class="btn" onclick="cut()">CUT THE CAKE! 🔪</button><button class="btn blue" onclick="resetCake()">RESET CAKE ↻</button></div>
+<p id="cakeMessage">The first slice is reserved for Romio 77.</p><div style="font-size:36px">🍫 🍬 🍫</div></div><div class="actions"><button class="btn" onclick="go(4)">NEXT SURPRISE →</button></div></section>
+
+<section class="page" id="p4"><div class="frame"><div class="kicker">From your sister · with lots of love</div><h2>A LITTLE LETTER FOR DADA 💌</h2><div class="letter">Happy Birthday, Dada! 💙<br><br>I hope your day is full of happiness, laughter and all your favourite things. Never stop dreaming about cricket or believing in yourself. I hope one day I get to see you wearing your dream jersey and doing what you love.<br><br>Keep smiling, keep working hard, and remember that you deserve all the good things life has to offer. This little surprise is made especially for you.<br><br>Lots of love,<br><b>Suha ♡</b></div></div><div class="actions"><button class="btn" onclick="go(5)">FINAL SURPRISE ⭐</button></div></section>
+
+<section class="page" id="p5"><div class="frame"><div class="kicker">One last cricket-loving surprise</div><h2>YOUR FAVOURITE CRICKET STAR 💙</h2><p>Add a Shubman Gill photo from your phone to make this page extra personal.</p><div class="upload"><label for="photo">＋ CHOOSE A SHUBMAN GILL PHOTO</label><input id="photo" type="file" accept="image/*" style="display:block;margin:12px auto" onchange="showPhoto(event)"><img id="preview" alt="Selected cricket photo"></div><h1 style="font-size:clamp(38px,9vw,65px)">HAPPY BIRTHDAY<br>ROMIO 77!</h1><p>May your dreams find their way onto the biggest cricket grounds. Keep shining, champion!</p><p style="color:#ffe3a0;font-weight:bold">WITH LOVE, SUHA 💗</p></div><div class="actions"><button class="btn" onclick="party()">LET'S CELEBRATE AGAIN 🎉</button><button class="btn blue" onclick="go(0)">REPLAY THE EXPERIENCE ↻</button></div></section>
+<script>
+let page=0;function go(n){document.getElementById('p'+page).classList.remove('active');page=n;document.getElementById('p'+page).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(n===5)party()}
+function openGift(){party();setTimeout(()=>go(1),500)}
+function party(){let box=document.getElementById('confetti');let icons=['✨','💙','⭐','🎉','🏏','💛','🎂'];for(let i=0;i<42;i++){let e=document.createElement('span');e.className='bit';e.textContent=icons[Math.floor(Math.random()*icons.length)];e.style.left=Math.random()*100+'%';e.style.animationDelay=Math.random()*.9+'s';box.appendChild(e);setTimeout(()=>e.remove(),4300)}}
+function wish(){
+  const scene=document.querySelector('.cake-scene');
+  scene.classList.add('blown');
+  document.getElementById('realFlame').classList.add('out');
+  document.getElementById('cakeMessage').textContent='The candle is out! Wish made, birthday champion. ✨';
+  party();
+}
+function cut(){
+  const scene=document.querySelector('.cake-scene');
+  scene.classList.add('sliced');
+  document.getElementById('cakeMessage').textContent='The cake is CUT! 🍰 The first slice is for Romio 77!';
+  party();
+}
+function resetCake(){
+  const scene=document.querySelector('.cake-scene');
+  scene.classList.remove('sliced','blown');
+  document.getElementById('realFlame').classList.remove('out');
+  document.getElementById('cakeMessage').textContent='Fresh cake, fresh candle. Make another wish!';
+}
+function showPhoto(e){let f=e.target.files&&e.target.files[0];if(!f)return;let img=document.getElementById('preview');img.src=URL.createObjectURL(f);img.style.display='block'}
+</script></body></html>
